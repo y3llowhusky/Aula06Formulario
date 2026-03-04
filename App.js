@@ -1,10 +1,35 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Image, TextInput, Button } from 'react-native';
+import { useState } from 'react';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Image
+        source={require("./assets/Fiap-logo-novo.jpg")}
+        style={styles.image}
+      />
+      <TextInput 
+        placeholder='Digite seu nome'
+        style={styles.input}
+        maxLength={10}
+        autoCapitalize='words'
+      />
+
+      {/* Text Input do E-mail */}
+      <TextInput 
+        placeholder='Digite seu e-mail'
+        style={styles.input}
+        maxLength={30}
+        autoCapitalize='none'
+      />
+
+      {/* Botão para enviar o formulário */}
+      <Button 
+        title='Clique aqui para enviar'
+
+      />
+
       <StatusBar style="auto" />
     </View>
   );
@@ -15,6 +40,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
+    marginTop: 200,
+    gap: 10
   },
+  image:{
+    resizeMode:"center"
+  },
+  input:{
+    backgroundColor: "#ccc",
+    width: 300,
+    borderRadius: 10 
+  }
 });
