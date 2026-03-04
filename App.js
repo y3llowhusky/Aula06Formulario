@@ -1,8 +1,13 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Image, TextInput, Button } from 'react-native';
 import { useState } from 'react';
+import RenderizarDados from './components/RenderizarDados'
 
 export default function App() {
+  const[nomeAluno, setNomeAluno]=useState("")
+  const[emailAluno, setEmailAluno]=useState("")
+  const[mostrarDados, setMostrarDados]=useState(false)
+
   return (
     <View style={styles.container}>
       <Image
@@ -14,6 +19,7 @@ export default function App() {
         style={styles.input}
         maxLength={10}
         autoCapitalize='words'
+        onChangeText={setNomeAluno}
       />
 
       {/* Text Input do E-mail */}
@@ -22,13 +28,18 @@ export default function App() {
         style={styles.input}
         maxLength={30}
         autoCapitalize='none'
+        onChangeText={setEmailAluno}
       />
 
       {/* Botão para enviar o formulário */}
       <Button 
         title='Clique aqui para enviar'
-
+        onPress={()=>{setMostrarDados(!mostrarDados)}}
       />
+
+      {mostrarDados&&<RenderizarDados nAluno={nomeAluno} eAluno={emailAluno}
+      
+      />}
 
       <StatusBar style="auto" />
     </View>
